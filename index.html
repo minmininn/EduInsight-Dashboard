@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Student Productivity Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>AI Dashboard</h2>
+    </div>
+
+    <nav>
+      <a href=" ">Dashboard</a >
+      <a href="#">Tasks</a >
+      <a href="#">Analytics</a >
+      <a href="#">AI Insights</a >
+      <a href="#">Calendar</a >
+    </nav>
+
+  </aside>
+
+  <!-- Main -->
+
+  <main class="main-content">
+
+    <header>
+
+      <div>
+        <h1>Student Productivity Platform</h1>
+        <p>AI-powered smart task management system</p >
+      </div>
+
+      <div class="header-right">
+
+        <div class="notification">
+          🔔 3 Notifications
+        </div>
+
+        <div class="time-box">
+          <span id="currentTime"></span>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+      <div class="card">
+        <h2 id="totalTasks">0</h2>
+        <p>Total Tasks</p >
+      </div>
+
+      <div class="card">
+        <h2 id="completedTasks">0</h2>
+        <p>Completed</p >
+      </div>
+
+      <div class="card">
+        <h2 id="pendingTasks">0</h2>
+        <p>Pending</p >
+      </div>
+
+      <div class="card">
+        <h2 id="completionRate">0%</h2>
+        <p>Completion Rate</p >
+      </div>
+
+    </section>
+
+    <!-- AI -->
+
+    <section class="ai-panel">
+
+      <h3>AI Smart Insights</h3>
+
+      <div class="ai-grid">
+
+        <div class="ai-card">
+          <h4>Productivity Analysis</h4>
+          <p>Your productivity rate has improved.</p >
+        </div>
+
+        <div class="ai-card">
+          <h4>Task Forecast</h4>
+          <p>Complete high-priority tasks first.</p >
+        </div>
+
+        <div class="ai-card">
+          <h4>Study Recommendation</h4>
+          <p>Focus on projects during evening hours.</p >
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Main Grid -->
+
+    <section class="main-grid">
+
+      <!-- Left -->
+
+      <div class="left-panel">
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search tasks..."
+          >
+
+          <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Study">Study</option>
+            <option value="Project">Project</option>
+            <option value="Exam">Exam</option>
+            <option value="Personal">Personal</option>
+          </select>
+
+        </section>
+
+        <!-- Form -->
+
+        <section class="task-form">
+
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter task"
+          >
+
+          <input
+            type="date"
+            id="deadlineInput"
+          >
+
+          <select id="priorityInput">
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+
+          <select id="categoryInput">
+            <option value="Study">Study</option>
+            <option value="Project">Project</option>
+            <option value="Exam">Exam</option>
+            <option value="Personal">Personal</option>
+          </select>
+
+          <button onclick="addTask()">
+            Add Task
+          </button>
+
+        </section>
+
+        <!-- Progress -->
+
+        <section class="progress-section">
+
+          <div class="progress-header">
+
+            <h3>Task Progress</h3>
+
+            <span id="progressText">0%</span>
+
+          </div>
+
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+
+        </section>
+
+        <!-- Chart -->
+
+        <section class="chart-section">
+
+          <canvas id="taskChart"></canvas>
+
+        </section>
+
+        <!-- Tasks -->
+
+        <section id="taskList" class="task-list"></section>
+
+      </div>
+
+      <!-- Right -->
+
+      <div class="right-panel">
+
+        <!-- Activity -->
+
+        <div class="activity-panel">
+
+          <h3>Recent Activity</h3>
+
+          <div class="activity-item">
+            Completed UI Design Task
+          </div>
+
+          <div class="activity-item">
+            Added Dashboard Analytics
+          </div>
+
+          <div class="activity-item">
+            Updated AI Recommendation
+          </div>
+
+        </div>
+
+        <!-- Calendar -->
+
+        <div class="calendar-panel">
+
+          <h3>Calendar</h3>
+
+          <div class="calendar-box">
+
+            <p>May 2026</p >
+
+            <div class="calendar-days">
+
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
